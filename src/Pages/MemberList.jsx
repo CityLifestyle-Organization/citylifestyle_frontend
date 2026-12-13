@@ -35,7 +35,7 @@ import {
   bulkDeleteMembersApi,
   exportMembersApi,
   exportMembersExcelApi,
-  syncLetsRunMembersApi,
+  syncContactsApi,
 } from "../services/memberService";
 import { confirmDialog } from "../utilits/appSwal";
 import { removeBlockApi } from "../services/blocklistService";
@@ -63,13 +63,16 @@ const MOVED_TABS = [
   { value: "blocked", label: "Blocked", countKey: "blocked", tone: "blocked" },
 ];
 
-// Where the contact comes from. A number that is in both shows under both.
+// Where the contact comes from. A number that is in two apps shows under both.
+// This app = City Lifestyle.
+const SELF_SOURCE = "cl";
 const SOURCE_TABS = [
   { value: "", label: "All", countKey: "all", tone: "all" },
   { value: "cl", label: "City Lifestyle", countKey: "cl", tone: "hamper" },
   { value: "lr", label: "Let's Run", countKey: "lr", tone: "pending" },
+  { value: "cafe", label: "Cafe Launching", countKey: "cafe", tone: "approved" },
 ];
-const SOURCE_LABEL = { cl: "City Lifestyle", lr: "Let's Run" };
+const SOURCE_LABEL = { cl: "City Lifestyle", lr: "Let's Run", cafe: "Cafe Launching" };
 
 // Inside the Needs Fix tab: show every problem row, or only one kind.
 const FIX_TABS = [
@@ -96,8 +99,8 @@ export default function MemberList() {
   const [referenceFilter, setReferenceFilter] = useState([]);
   const [movedFilter, setMovedFilter] = useState("");
   const [sourceFilter, setSourceFilter] = useState("");
-  const [lrConnected, setLrConnected] = useState(false);
-  const [syncingLr, setSyncingLr] = useState(false);
+  const [connected, setConnected] = useState({});
+  const [syncing, setSyncing] = useState(false);
   const [fixType, setFixType] = useState(""); // "" | "invalid" | "duplicate" (Needs Fix tab only)
   const [bulkBusy, setBulkBusy] = useState(false);
   const [professions, setProfessions] = useState([]);
@@ -243,7 +246,7 @@ export default function MemberList() {
         if (cancelled) return;
         setMembers(res.data || []);
         if (res.counts) setCounts(res.counts);
-        if (typeof res.letsRunConnected === "boolean") setLrConnected(res.letsRunConnected);
+        if (res.connected) setConnected(res.connected);
         setTotal(res.pagination?.total || 0);
         setTotalPages(res.pagination?.totalPages || 1);
       } catch {
@@ -448,17 +451,17 @@ export default function MemberList() {
 
   // Excel export of whatever is on screen: current tab + fixType + search +
   // profession + reference. If rows are ticked by hand, only those are exported.
-  const handleSyncLetsRun = async () => {
-    if (syncingLr) return;
-    setSyncingLr(true);
+  const handleSyncContacts = async () => {
+    if (syncing) return;
+    setSyncing(true);
     try {
-      const res = await syncLetsRunMembersApi();
-      showSuccess(res?.message || "Let's Run synced.");
+      const res = await syncContactsApi();
+      showSuccess(res?.message || "Contacts synced.");
       setRefreshKey((k) => k + 1);
     } catch (err) {
-      showError(getErrorText(err, "Unable to sync Let's Run."));
+      showError(getErrorText(err, "Unable to sync the other contact books."));
     } finally {
-      setSyncingLr(false);
+      setSyncing(false);
     }
   };
 
@@ -810,6 +813,12 @@ export default function MemberList() {
         <>
           {isImportOpen && (
             <ImportMembersModal
+              defaultSource={SELF_SOURCE}
+              sources={SOURCE_TABS.filter((t) => t.value).map((t) => ({
+                value: t.value,
+                label: t.label,
+                disabled: t.value !== SELF_SOURCE && connected[t.value] === false,
+              }))}
               onClose={() => setIsImportOpen(false)}
               onSuccess={() => setRefreshKey((k) => k + 1)}
             />
@@ -890,15 +899,15 @@ export default function MemberList() {
               Import Excel / CSV
             </button>
 
-            {lrConnected && (
+            {Object.entries(connected).some(([k, v]) => k !== SELF_SOURCE && v) && (
               <button
                 type="button"
                 className="contactPage__createButton"
-                onClick={handleSyncLetsRun}
-                disabled={syncingLr}
+                onClick={handleSyncContacts}
+                disabled={syncing}
               >
                 <FaSync />
-                {syncingLr ? "Syncing..." : "Sync Let's Run"}
+                {syncing ? "Syncing..." : "Sync Contacts"}
               </button>
             )}
           </div>
@@ -906,7 +915,7 @@ export default function MemberList() {
       />
 
       <div className="contactPage__tableCard appCard">
-        {/* Source: All / City Lifestyle / Let's Run */}
+        {/* Source: All / City Lifestyle / Let's Run / Cafe Launching */}
         <div className="contactPage__statusTabs" role="tablist" aria-label="Source">
           {SOURCE_TABS.map((tab) => (
             <button
