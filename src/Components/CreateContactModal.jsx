@@ -90,6 +90,14 @@ export default function CreateContactModal({
   formLink = null,
   // Called after a successful link submission (refreshes the places left).
   onLinkSubmitted = null,
+  // Public page only: save through a different API instead of the normal /form
+  // one (used by /city-sparkle -> Sparkle Inquire). (payload, linkToken) => Promise.
+  submitApi = null,
+  // Public page only: own title and thank-you text (default = Parv wording).
+  heading = "",
+  thanksNote = "",
+  // Public page only: leave out the Entry Type (Single / Couple / Manual) field.
+  hideEntryType = false,
 }) {
   const dispatch = useDispatch();
 
@@ -492,12 +500,12 @@ export default function CreateContactModal({
     // below — mirrors validators/contact.validator.js's `relationship`
     // rule. No gender is inferred from this value anywhere in this
     // form.
-    if (req && !formData.entryType) {
+    if (req && !hideEntryType && !formData.entryType) {
       errors.entryType = "Entry Type is required.";
     }
 
     // Manual = the admin types how many persons this entry is.
-    if (formData.entryType === "Manual") {
+    if (!hideEntryType && formData.entryType === "Manual") {
       const n = Number(formData.persons);
       if (!Number.isInteger(n) || n < 1 || n > 1000) {
         errors.persons = "Enter persons as a whole number from 1 to 1000.";
@@ -577,8 +585,12 @@ export default function CreateContactModal({
     // in the database too.
     const payload = new FormData();
     const fields = {
-      entryType: formData.entryType,
-      persons: formData.entryType === "Manual" ? String(Number(formData.persons)) : "",
+      ...(hideEntryType
+        ? {}
+        : {
+            entryType: formData.entryType,
+            persons: formData.entryType === "Manual" ? String(Number(formData.persons)) : "",
+          }),
       fullName: formData.fullName.trim(),
       whatsappNumber: toLocalMobileNumber(formData.whatsappNumber),
       companyName: formData.companyName.trim(),
@@ -657,7 +669,7 @@ export default function CreateContactModal({
       setPublicSaving(true);
       setSubmitError("");
       try {
-        await submitPublicContactApi(payload, formLink?.token);
+        await (submitApi || submitPublicContactApi)(payload, formLink?.token);
         setSubmitted(true);
         if (onLinkSubmitted) onLinkSubmitted();
       } catch (err) {
@@ -783,9 +795,13 @@ export default function CreateContactModal({
           </h2>
           <p>Your details have been received successfully.</p>
           <p className="publicContactThanksNote">
-            Our team will review your submission and get back to you shortly to let you know
-            whether your participation in <b>Parv</b> is confirmed (Yes / No). We will contact you
-            on the WhatsApp number you have provided.
+            {thanksNote || (
+              <>
+                Our team will review your submission and get back to you shortly to let you know
+                whether your participation in <b>Parv</b> is confirmed (Yes / No). We will contact you
+                on the WhatsApp number you have provided.
+              </>
+            )}
           </p>
           <button
             type="button"
@@ -822,7 +838,7 @@ export default function CreateContactModal({
           )}
           <h2 className="contactModalTitle">
             {publicMode
-              ? "पर्व — REQUEST YOUR INVITE"
+              ? heading || "पर्व — REQUEST YOUR INVITE"
               : isEditMode
                 ? "Edit Contact"
                 : "Create Contact"}
@@ -1050,6 +1066,7 @@ export default function CreateContactModal({
             </div>
           )}
 
+          {!hideEntryType && (
           <div className="contactFieldGroup contactFieldGroupFull">
             <label className="contactFieldLabel">
               Entry Type {!isEditMode && <span className="contactRequired">*</span>}
@@ -1072,8 +1089,9 @@ export default function CreateContactModal({
               <p className="contactFieldError">{formErrors.entryType}</p>
             )}
           </div>
+          )}
 
-          {formData.entryType === "Manual" && (
+          {!hideEntryType && formData.entryType === "Manual" && (
             <div className="contactFieldGroup contactFieldGroupFull">
               <label className="contactFieldLabel">
                 Persons <span className="contactRequired">*</span>

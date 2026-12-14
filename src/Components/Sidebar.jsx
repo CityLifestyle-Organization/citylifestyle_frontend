@@ -8,7 +8,7 @@ import {
   MdKeyboardArrowDown,
 } from 'react-icons/md';
 
-import { FaUsers, FaIdBadge, FaAddressBook, FaUserFriends, FaEnvelopeOpenText, FaLink, FaBan } from 'react-icons/fa';
+import { FaUsers, FaIdBadge, FaAddressBook, FaUserFriends, FaEnvelopeOpenText, FaLink, FaBan, FaGem } from 'react-icons/fa';
 
 import {
   BsCalendarEventFill,
@@ -103,6 +103,11 @@ const menuItems = [
       { label: 'Crew Category', path: '/crew-categories' },
     ],
   },
+  {
+    label: 'Sparkle Inquire',
+    icon: <FaGem />,
+    path: '/sparkle-inquire',
+  },
 ];
 
 export default function Sidebar() {
@@ -150,7 +155,7 @@ export default function Sidebar() {
 
     // The Block List page (shown as "Ghost List" in the menu) is for Admin accounts only.
     // Matched by path, not by label.
-    if (item.path === '/ghost-list') {
+    if (item.path === '/ghost-list' || item.path === '/sparkle-inquire') {
       return role === 'admin';
     }
 

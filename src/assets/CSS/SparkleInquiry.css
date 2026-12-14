@@ -1,0 +1,145 @@
+/* Sparkle Inquire page (admin) - extra styling on top of the Company Category page styles. */
+
+.sparkleInq__stats {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 16px;
+  margin-bottom: 20px;
+}
+
+.sparkleInq__stat {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  text-align: left;
+  padding: 16px 18px;
+  background: #ffffff;
+  border: 1.5px solid #e6e8ef;
+  border-radius: 12px;
+  cursor: pointer;
+  font-family: inherit;
+  box-shadow: 0 1px 3px rgba(27, 42, 78, 0.05);
+  transition: border-color 0.15s, box-shadow 0.15s, transform 0.15s;
+}
+
+.sparkleInq__stat:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(27, 42, 78, 0.09);
+}
+
+.sparkleInq__stat--active {
+  border-color: var(--sparkle-color, #3b82c4);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--sparkle-color, #3b82c4) 18%, transparent);
+}
+
+.sparkleInq__statLabel {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 12.5px;
+  font-weight: 600;
+  letter-spacing: 0.3px;
+  color: #6b6f80;
+  text-transform: uppercase;
+}
+
+.sparkleInq__dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--sparkle-color, #3b82c4);
+}
+
+.sparkleInq__statValue {
+  font-size: 26px;
+  font-weight: 700;
+  line-height: 1.1;
+  color: #1b2a4e;
+}
+
+.sparkleInq__tableWrapper {
+  width: 100%;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+.sparkleInq__tableWrapper table {
+  min-width: 900px;
+}
+
+.sparkleInq__person {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-weight: 500;
+  color: #1b2a4e;
+}
+
+.sparkleInq__muted {
+  color: #9a9ca8;
+}
+
+.sparkleInq__sub {
+  display: block;
+  font-size: 12px;
+  color: #8a8da0;
+  margin-top: 2px;
+}
+
+/* Status shown as a coloured pill that is also the dropdown. */
+.sparkleInq__status {
+  appearance: none;
+  -webkit-appearance: none;
+  border: none;
+  outline: none;
+  cursor: pointer;
+  font-family: inherit;
+  font-size: 12.5px;
+  font-weight: 600;
+  padding: 6px 28px 6px 14px;
+  border-radius: 999px;
+  background-repeat: no-repeat;
+  background-position: right 10px center;
+  background-size: 10px;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 6'><path d='M1 1l4 4 4-4' fill='none' stroke='%231b2a4e' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/></svg>");
+}
+
+.sparkleInq__status--new {
+  background-color: #e3effb;
+  color: #1f5f9f;
+}
+
+.sparkleInq__status--contacted {
+  background-color: #fdf1d6;
+  color: #9a6a05;
+}
+
+.sparkleInq__status--closed {
+  background-color: #dff3e5;
+  color: #1f7a3d;
+}
+
+.sparkleInq__deleteBtn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  border: none;
+  border-radius: 8px;
+  background: #fdeceb;
+  color: #e0331e;
+  font-size: 14px;
+  cursor: pointer;
+  transition: background 0.15s;
+}
+
+.sparkleInq__deleteBtn:hover {
+  background: #f9d3d0;
+}
+
+@media (max-width: 900px) {
+  .sparkleInq__stats {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}

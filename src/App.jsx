@@ -22,6 +22,8 @@ const ViewBooking = lazy(() => import("./Pages/ViewBooking"));
 const RegisterUsers = lazy(() => import("./Components/RegisterUsers"));
 const PublicRegisterUser = lazy(() => import("./Components/PublicRegisterUser"));
 const PublicContactForm = lazy(() => import("./Pages/PublicContactForm"));
+const PublicSparkleForm = lazy(() => import("./Pages/PublicSparkleForm"));
+const SparkleInquiry = lazy(() => import("./Pages/SparkleInquiry"));
 const Ticket = lazy(() => import("./Pages/Ticket"));
 const GuestCard = lazy(() => import("./Pages/GuestCard"));
 const PublicRsvp = lazy(() => import("./Pages/PublicRsvp"));
@@ -69,6 +71,7 @@ const privateRoutes = [
   "/form-links",
   "/ghost-list",
   "/block-list", // old address, redirects to /ghost-list
+  "/sparkle-inquire",
   "/event-history",
   "/company-categories",
   "/crew",
@@ -84,6 +87,8 @@ const privateRoutes = [
   "/ticket",
   // Public contact form (type /city-lifestyle in the URL) — City Lifestyle branding.
   "/city-lifestyle",
+  // Public Sparkle form (/city-sparkle) — same branding.
+  "/city-sparkle",
   // Public guest card page (/guest-card): photo + name -> downloadable card.
   "/guest-card",
   // Attendance reminder Yes / No pages opened from WhatsApp (/rsvp/yes/:token).
@@ -127,7 +132,7 @@ function App() {
     // a slow / cold server can never keep a loader running on the Home page.
     // Every private page still loads the profile as before.
     const path = window.location.pathname;
-    const isPublicSitePage = path === "/" || path === "/city-lifestyle";
+    const isPublicSitePage = path === "/" || path === "/city-lifestyle" || path === "/city-sparkle";
 
     if (localStorage.getItem("token") && !isPublicSitePage) {
       dispatch(getProfile());
@@ -170,6 +175,8 @@ function App() {
           <Route path="/ticket" element={<Ticket />} />
           {/* NEW: public contact form (no login, no button - open by URL) */}
           <Route path="/form" element={<PublicContactForm />} />
+          {/* Same form as /form, but entries go to panel -> Sparkle Inquire (not Guest List) */}
+          <Route path="/city-sparkle" element={<PublicSparkleForm />} />
           {/* Guest card link: guest uploads a photo + types a name, downloads the card */}
           <Route path="/guest-card" element={<GuestCard />} />
           {/* Attendance reminder: Yes / No pages opened from the WhatsApp buttons.
@@ -202,6 +209,7 @@ function App() {
             <Route path="/invite-cards" element={<InviteCards />} />
             <Route path="/guest-card-design" element={<GuestCardDesign />} />
             <Route path="/ghost-list" element={<BlockList />} />
+            <Route path="/sparkle-inquire" element={<SparkleInquiry />} />
           </Route>
 
           <Route element={<ProtectedRoute permission="Entry Report" />}>
