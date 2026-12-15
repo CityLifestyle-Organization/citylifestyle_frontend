@@ -175,6 +175,9 @@ function App() {
           <Route path="/ticket" element={<Ticket />} />
           {/* NEW: public contact form (no login, no button - open by URL) */}
           <Route path="/form" element={<PublicContactForm />} />
+          {/* Same form as /form, for creators: category = Creator, no Entry Type,
+              entries go to the Contact Book with Source = City Lifestyle */}
+          <Route path="/creator" element={<PublicContactForm creator />} />
           {/* Same form as /form, but entries go to panel -> Sparkle Inquire (not Guest List) */}
           <Route path="/city-sparkle" element={<PublicSparkleForm />} />
           {/* Guest card link: guest uploads a photo + types a name, downloads the card */}

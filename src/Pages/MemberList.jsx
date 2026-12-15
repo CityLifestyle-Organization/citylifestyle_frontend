@@ -71,8 +71,10 @@ const SOURCE_TABS = [
   { value: "cl", label: "Parv", countKey: "cl", tone: "hamper" },
   { value: "lr", label: "Let's Run", countKey: "lr", tone: "pending" },
   { value: "cafe", label: "Achieve", countKey: "cafe", tone: "approved" },
+  // Contacts that came from the /creator form (tag "creator").
+  { value: "creator", label: "City Lifestyle", countKey: "creator", tone: "clife" },
 ];
-const SOURCE_LABEL = { cl: "Parv", lr: "Let's Run", cafe: "Achieve" };
+const SOURCE_LABEL = { cl: "Parv", lr: "Let's Run", cafe: "Achieve", creator: "City Lifestyle" };
 
 // Inside the Needs Fix tab: show every problem row, or only one kind.
 const FIX_TABS = [
@@ -814,7 +816,7 @@ export default function MemberList() {
           {isImportOpen && (
             <ImportMembersModal
               defaultSource={SELF_SOURCE}
-              sources={SOURCE_TABS.filter((t) => t.value).map((t) => ({
+              sources={SOURCE_TABS.filter((t) => t.value && t.value !== "creator").map((t) => ({
                 value: t.value,
                 label: t.label,
                 disabled: t.value !== SELF_SOURCE && connected[t.value] === false,
