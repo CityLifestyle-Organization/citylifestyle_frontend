@@ -33,7 +33,7 @@
   font-weight: 600;
   cursor: pointer;
   transition: all .25s ease;
-  box-shadow: 0 6px 18px rgba(74,144,194,.25);
+  box-shadow: 0 6px 18px rgba(144, 4, 3,.25);
 }
 
 .scanQrButton svg {
@@ -42,7 +42,7 @@
 
 .scanQrButton:hover {
   transform: translateY(-2px);
-  box-shadow: 0 12px 24px rgba(74,144,194,.35);
+  box-shadow: 0 12px 24px rgba(144, 4, 3,.35);
 }
 
 .scanQrButton:active {

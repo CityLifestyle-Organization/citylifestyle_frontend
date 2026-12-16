@@ -8,21 +8,21 @@
    ============================================================ */
 
 :root {
-  --login-bg: #0a0a0a;
-  --login-surface: #141414;
-  --login-surface-2: #1b1b1b;
+  --login-bg: #120203;
+  --login-surface: #1e0406;
+  --login-surface-2: #280608;
   --login-border: rgba(255, 255, 255, 0.10);
   --login-border-strong: rgba(255, 255, 255, 0.18);
   --login-text: #ffffff;
   --login-text-muted: rgba(255, 255, 255, 0.60);
   --login-text-faint: rgba(255, 255, 255, 0.45);
-  /* Navy-blue palette pulled from the logo (light steel-blue for
-     highlights/focus states, deep navy for the gradient's dark end)
+  /* Parv palette pulled from the logo (cream for highlights/focus
+     states, deep maroon for the gradient)
      so the page reads as one brand with the logo, instead of the
      previous tan/beige accent. */
-  --login-accent: #4A90C2;
-  --login-accent-strong: #0B2A44;
-  --login-accent-gradient: linear-gradient(135deg, #2F6F9E, #0B2A44);
+  --login-accent: #FFF99A;
+  --login-accent-strong: #4A0508;
+  --login-accent-gradient: linear-gradient(135deg, #900403, #4A0508);
   --login-error: #ff6b6b;
 }
 
@@ -40,9 +40,9 @@
 /* ===== Left branding panel (desktop) ===== */
 .emsLogin__left {
   background:
-    radial-gradient(circle at 25% 15%, rgba(74, 144, 194, 0.22), transparent 55%),
-    radial-gradient(circle at 85% 85%, rgba(74, 144, 194, 0.12), transparent 50%),
-    #0f0f0f;
+    radial-gradient(circle at 25% 15%, rgba(255, 249, 154, 0.22), transparent 55%),
+    radial-gradient(circle at 85% 85%, rgba(255, 249, 154, 0.12), transparent 50%),
+    #4A0508;
   border-right: 1px solid var(--login-border);
   display: flex;
   justify-content: center;
@@ -64,13 +64,13 @@
    background instead of changing the logo itself. */
 .emsLogin__logo {
   display: block;
-  width: 84px;
-  height: 84px;
+  width: 120px;
+  height: 120px;
   border-radius: 50%;
   object-fit: cover;
   margin-bottom: 22px;
   box-shadow:
-    0 0 0 3px rgba(74, 144, 194, 0.28),
+    0 0 0 3px rgba(255, 249, 154, 0.28),
     0 8px 24px rgba(0, 0, 0, 0.5);
 }
 
@@ -137,7 +137,7 @@
 .emsLogin__featureCard:hover {
   transform: translateY(-4px);
   background: rgba(255, 255, 255, 0.09);
-  border-color: rgba(74, 144, 194, 0.4);
+  border-color: rgba(255, 249, 154, 0.4);
 }
 
 .emsLogin__featureIcon {
@@ -185,7 +185,7 @@
   border-radius: 50%;
   object-fit: cover;
   flex-shrink: 0;
-  box-shadow: 0 0 0 2px rgba(74, 144, 194, 0.35);
+  box-shadow: 0 0 0 2px rgba(255, 249, 154, 0.35);
 }
 
 .emsLogin__title {
@@ -233,7 +233,7 @@
   --cb-border: rgba(255, 255, 255, 0.45);
   --cb-bg: rgba(255, 255, 255, 0.04);
   --cb-hover-border: var(--login-accent);
-  --cb-checked-bg: #2F6F9E;
+  --cb-checked-bg: #900403;
   --cb-checked-border: var(--login-accent);
 }
 

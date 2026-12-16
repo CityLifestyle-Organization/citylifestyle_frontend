@@ -5,7 +5,7 @@
   overflow-x:hidden;  
   top: 0;
   left: 0;
-  background-color: #111111;
+  background-color: #4A0508;
   display: flex;
   flex-direction: column;
   padding: 20px 14px;
@@ -36,7 +36,7 @@
   object-fit: cover;
   flex-shrink: 0;
   box-shadow:
-    0 0 0 2px rgba(74, 144, 194, 0.35),
+    0 0 0 2px rgba(255, 249, 154, 0.35),
     0 4px 12px rgba(0, 0, 0, 0.45);
 }
 
@@ -73,7 +73,7 @@
 }
 
 .closeButton:hover {
-  background-color: #2a2a2a;
+  background-color: #6E0A0E;
 }
 
 .nav {
@@ -89,7 +89,7 @@
   padding: 12px 14px;
   box-sizing: border-box;
   border-radius: 10px;
-  color: #a7a7a7;
+  color: #e9d9b4;
   font-size: 14.5px;
   font-weight: 500;
   cursor: pointer;
@@ -103,14 +103,14 @@
 }
 
 .navItem:hover {
-  background-color: #2a2a2a;
+  background-color: #6E0A0E;
   color: #ffffff;
 }
 
 .navItem.active {
-  background-color: rgba(74, 144, 194, 0.16);
-  color: var(--admin-accent);
-  box-shadow: inset 3px 0 0 var(--admin-accent);
+  background-color: rgba(255, 249, 154, 0.16);
+  color: var(--parv-cream);
+  box-shadow: inset 3px 0 0 var(--parv-cream);
 }
 
 .icon {
@@ -167,7 +167,7 @@
   padding: 10px 14px 10px 22px;
   margin: 0 4px;
   border-radius: 10px;
-  color: #8b8d99;
+  color: #d6c29a;
   font-size: 13.5px;
   font-weight: 500;
   cursor: pointer;
@@ -175,13 +175,13 @@
 }
 
 .submenuItem:hover {
-  background-color: #2a2a2a;
+  background-color: #6E0A0E;
   color: #ffffff;
 }
 
 .submenuItem.active {
-  background-color: rgba(74, 144, 194, 0.16);
-  color: var(--admin-accent);
+  background-color: rgba(255, 249, 154, 0.16);
+  color: var(--parv-cream);
 }
 
 .submenuDash {

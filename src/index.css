@@ -1,5 +1,12 @@
 /* Regular */
 :root {
+  /* PARV theme - taken from the Parv logo: deep maroon background + cream lettering.
+     Change the colours of the whole panel here. */
+  --parv-maroon: #900403;
+  --parv-maroon-strong: #6E0A0E;
+  --parv-maroon-dark: #4A0508;
+  --parv-cream: #FFF99A;
+
   /* Shared brand accent gradient — this is the exact gradient already
      used on the Home page's "Join Community" button. Defined once here
      so every page (public + private) can reference the same color via
@@ -12,11 +19,11 @@
      and link across the dashboard pages should reference these
      instead of each file having its own one-off blue/teal/purple, so
      changing the brand color means editing only these five lines. */
-  --admin-accent: #4A90C2;
-  --admin-accent-strong: #2F6F9E;
-  --admin-accent-dark: #0B2A44;
-  --admin-accent-gradient: linear-gradient(135deg, #2F6F9E, #0B2A44);
-  --admin-focus-ring: rgba(74, 144, 194, 0.35);
+  --admin-accent: #900403;
+  --admin-accent-strong: #6E0A0E;
+  --admin-accent-dark: #4A0508;
+  --admin-accent-gradient: linear-gradient(135deg, #900403, #4A0508);
+  --admin-focus-ring: rgba(144, 4, 3, 0.30);
 }
 
 @font-face {
@@ -119,10 +126,10 @@ body .rdp {
   --cb-radius: 5px;
   --cb-border: #9aa5b4;
   --cb-bg: #ffffff;
-  --cb-hover-border: var(--admin-accent, #4A90C2);
-  --cb-checked-bg: var(--admin-accent, #4A90C2);
-  --cb-checked-border: var(--admin-accent, #4A90C2);
-  --cb-ring: var(--admin-focus-ring, rgba(74, 144, 194, 0.35));
+  --cb-hover-border: var(--admin-accent, #900403);
+  --cb-checked-bg: var(--admin-accent, #900403);
+  --cb-checked-border: var(--admin-accent, #900403);
+  --cb-ring: var(--admin-focus-ring, rgba(144, 4, 3, 0.30));
 }
 
 input[type="checkbox"]:not(.PrivateSwitchBase-input) {

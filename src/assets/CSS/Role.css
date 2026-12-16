@@ -230,7 +230,7 @@
 }
 
 .actionButton.open {
-  background-color: rgba(74, 144, 194, 0.14);
+  background-color: rgba(144, 4, 3, 0.14);
   color: var(--admin-accent);
 }
 
