@@ -103,11 +103,11 @@ const menuItems = [
       { label: 'Crew Category', path: '/crew-categories' },
     ],
   },
-  {
-    label: 'Sparkle Inquire',
-    icon: <FaGem />,
-    path: '/sparkle-inquire',
-  },
+  // {
+  //   label: 'Sparkle Inquire',
+  //   icon: <FaGem />,
+  //   path: '/sparkle-inquire',
+  // },
 ];
 
 export default function Sidebar() {
