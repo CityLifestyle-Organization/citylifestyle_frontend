@@ -13,6 +13,7 @@ import { clearEventState } from "../redux/event/eventSlice";
 import { showSuccess, showError } from "../utilits/toast";
 import RichTextEditor from "../Components/RichTextEditor";
 import EventImagesSection, { EVENT_IMAGE_KEYS } from "../Components/EventImagesSection";
+import PassPreview from "../Components/PassPreview";
 import "../assets/CSS/RichTextEditor.css";
 import "../assets/CSS/CreateEvent.css";
 import Sidebar from '../Components/Sidebar';
@@ -256,6 +257,16 @@ const parseWaVars = (value) => {
       else invalid.push(raw);
     });
   return { keys, invalid };
+};
+
+// Same rules as the backend (utils/waTemplateVars.js): template name is lowercase,
+// language is "en" / "en_US".
+const cleanTemplateName = (value) => String(value || "").trim().replace(/\s+/g, "_").toLowerCase();
+const cleanLanguageCode = (value) => {
+  const raw = String(value || "").trim().replace(/-/g, "_");
+  if (!raw) return "";
+  const [lang, region, ...rest] = raw.split("_");
+  return [lang.toLowerCase(), ...(region ? [region.toUpperCase()] : []), ...rest].join("_");
 };
 
 // Messages of an event, in groups.
@@ -835,7 +846,10 @@ export default function CreateEvent() {
     WA_MESSAGES.forEach((m) => {
       ["Template", "Language", "Vars"].forEach((part) => {
         const field = `${m.prefix}${part}`;
-        payload.append(field, String(formData[field] || "").trim());
+        const raw = formData[field];
+        const value =
+          part === "Template" ? cleanTemplateName(raw) : part === "Language" ? cleanLanguageCode(raw) : String(raw || "").trim();
+        payload.append(field, value);
       });
     });
 
@@ -1241,7 +1255,7 @@ export default function CreateEvent() {
           </div>
 
           {/* PART 2 - WhatsApp messages and pass / Yes-No page pictures (all optional) */}
-          <div className={`createEvent__grid ${activePart === 2 ? "" : "createEvent__grid--hidden"}`}>
+          <div className={`createEvent__grid createEvent__grid--design ${activePart === 2 ? "" : "createEvent__grid--hidden"}`}>
             <div className="createEvent__column">
               <section className="createEvent__card">
                 <div className="createEvent__cardHead">
@@ -1315,7 +1329,15 @@ export default function CreateEvent() {
                                     className="createEvent__input"
                                     placeholder={m.tplPlaceholder}
                                     value={formData[`${m.prefix}Template`]}
-                                    onChange={handleFieldChange(`${m.prefix}Template`)}
+                                    onChange={(e) =>
+                                      handleFieldChange(`${m.prefix}Template`)({
+                                        target: { value: e.target.value.toLowerCase().replace(/\s+/g, "_") },
+                                      })
+                                    }
+                                    autoCapitalize="none"
+                                    autoCorrect="off"
+                                    autoComplete="off"
+                                    spellCheck={false}
                                   />
                                 </div>
                                 <div className="createEvent__fieldGroup">
@@ -1329,6 +1351,15 @@ export default function CreateEvent() {
                                     placeholder="en"
                                     value={formData[`${m.prefix}Language`]}
                                     onChange={handleFieldChange(`${m.prefix}Language`)}
+                                    onBlur={() =>
+                                      handleFieldChange(`${m.prefix}Language`)({
+                                        target: { value: cleanLanguageCode(formData[`${m.prefix}Language`]) },
+                                      })
+                                    }
+                                    autoCapitalize="none"
+                                    autoCorrect="off"
+                                    autoComplete="off"
+                                    spellCheck={false}
                                   />
                                 </div>
                               </div>
@@ -1351,6 +1382,8 @@ export default function CreateEvent() {
                                     value={formData[`${m.prefix}Vars`]}
                                     onChange={handleFieldChange(`${m.prefix}Vars`)}
                                     onFocus={() => setActiveVarsPrefix(m.prefix)}
+                                    autoCapitalize="none"
+                                    autoCorrect="off"
                                     aria-describedby={`createEvent-${m.prefix}Vars-error`}
                                     spellCheck={false}
                                   />
@@ -1404,10 +1437,22 @@ export default function CreateEvent() {
                 <div className="createEvent__cardHead">
                   <h3 className="createEvent__cardTitle">Pass &amp; page images</h3>
                   <p className="createEvent__cardSub">
-                    Background and logo of the guest pass, and the logo of the Yes / No page. Optional.
+                    Background, logos and partner strips of the guest pass, and the logo of the Yes / No page. Optional.
                   </p>
                 </div>
                 <EventImagesSection value={imageEdits} existing={existingImages} onChange={handleImageEdit} />
+              </section>
+            </div>
+
+            <div className="createEvent__column createEvent__column--preview">
+              <section className="createEvent__card">
+                <div className="createEvent__cardHead">
+                  <h3 className="createEvent__cardTitle">Pass preview</h3>
+                  <p className="createEvent__cardSub">
+                    How the guest pass will look with the images above.
+                  </p>
+                </div>
+                <PassPreview imageEdits={imageEdits} existing={existingImages} title={formData.title} />
               </section>
             </div>
           </div>

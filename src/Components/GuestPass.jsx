@@ -152,6 +152,9 @@ export default function GuestPass({ invitationId: rawInvitationId, embedded = fa
       ? { backgroundImage: `url("${bgUrl}")`, backgroundSize: "cover", backgroundPosition: "center top" }
       : undefined;
   const logoSrc = event.passLogo || parvLogo;
+  // Partner strips of THIS event; empty = the default pictures.
+  const associationSrc = event.passAssociationLogos || associationLogos;
+  const supporterSrc = event.passSupporterLogos || supporterLogos;
 
   return (
     <div className={`pass${embedded ? " pass--embedded" : ""}`} style={passStyle}>
@@ -174,8 +177,8 @@ export default function GuestPass({ invitationId: rawInvitationId, embedded = fa
           <span className="pass__chip pass__chip--grey pass__chip--block">IN ASSOCIATION WITH</span>
           <img
             className="pass__partners"
-            src={associationLogos}
-            alt="Luxury automobile partner Navjivan Luxury Cars, Tanishq, Tri Stone, Taneira, Outzidr, Amansara"
+            src={associationSrc}
+            alt="In association with"
           />
 
           <div className="pass__tear" />
@@ -238,7 +241,7 @@ export default function GuestPass({ invitationId: rawInvitationId, embedded = fa
           <span className="pass__chip pass__chip--grey pass__chip--block pass__chip--supported">
             SUPPORTED BY
           </span>
-          <img className="pass__partners" src={supporterLogos} alt="Event supporters" />
+          <img className="pass__partners" src={supporterSrc} alt="Event supporters" />
         </div>
       </div>
 
