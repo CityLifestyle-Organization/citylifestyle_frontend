@@ -1,8 +1,8 @@
-// One brand for the whole site: every route - the public pages (home, parv,
-// contact, login ...) and the admin pages after login - shows the City
-// Lifestyle tab title and favicon.
-const FAVICON = "/favicon.png";
-const TITLE = "City Lifestyle";
+// One brand for the whole site: every route - the public pages and the admin
+// pages after login - shows the Parv tab title and favicon.
+// /parv-favicon.png lives in the project's public/ folder.
+const FAVICON = "/parv-favicon.png";
+const TITLE = "Parv";
 
 // The argument is ignored; kept so existing callers
 // (updateSiteMeta(isPrivate) in App.jsx) keep working unchanged.

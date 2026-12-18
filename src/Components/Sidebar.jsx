@@ -18,7 +18,7 @@ import {
 import { FaFlag } from 'react-icons/fa6';
 
 import '../assets/CSS/Sidebar.css';
-// Parv logo (same file as the Login page). The public Home page keeps the City Lifestyle logo.
+// Parv logo (same file as the Login page) + "Parv" name in the sidebar header.
 import parvLogo from '../assets/images/logo/parv-logo.jpg';
 
 const menuItems = [
@@ -239,8 +239,7 @@ export default function Sidebar() {
               className='logoIcon'
             />
             <div className='logoText'>
-              <span className='logoShubh'>City</span>
-              <span className='logoHindi'>LifeStyle</span>
+              <span className='logoHindi'>Parv</span>
             </div>
           </div>
 
