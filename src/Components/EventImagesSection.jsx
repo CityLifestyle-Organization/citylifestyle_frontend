@@ -3,7 +3,8 @@ import { FaUpload } from "react-icons/fa";
 import { showError } from "../utilits/toast";
 
 // Pass / Yes-No page pictures of ONE event (Create / Edit Event, tab 2).
-//   Pass (/ticket?qr=...)   -> desktop + mobile background, and the logo at the top
+//   Pass (/ticket?qr=...)   -> desktop + mobile background, the logo at the top,
+//                              and the "In association with" / "Supported by" logo strips
 //   Yes / No page (/rsvp)   -> logo at the top
 // Every image is optional: empty = the website's default look.
 // Mobile empty = the desktop image is used on phones too.
@@ -22,7 +23,14 @@ const formatBytes = (bytes) => {
   return `${(bytes / (1024 * 1024)).toFixed(1)} MB`;
 };
 
-export const EVENT_IMAGE_KEYS = ["passBgDesktop", "passBgMobile", "passLogo", "rsvpLogo"];
+export const EVENT_IMAGE_KEYS = [
+  "passBgDesktop",
+  "passBgMobile",
+  "passLogo",
+  "rsvpLogo",
+  "passAssociationLogos",
+  "passSupporterLogos",
+];
 
 const GROUPS = [
   {
@@ -37,6 +45,16 @@ const GROUPS = [
     title: "Pass logo",
     hint: "Logo at the top of the pass. Empty = the default Parv logo. Transparent PNG works best.",
     fields: [{ key: "passLogo", label: "Logo", size: "e.g. 600 x 450 PNG", shape: "logo" }],
+  },
+  {
+    title: "Pass - In association with",
+    hint: "Logos strip under \"IN ASSOCIATION WITH\" on the pass (one image with all the logos). Empty = the default strip. Transparent PNG works best.",
+    fields: [{ key: "passAssociationLogos", label: "Logos strip", size: "e.g. 1200 x 300 PNG", shape: "wide" }],
+  },
+  {
+    title: "Pass - Supported by",
+    hint: "Logos strip under \"SUPPORTED BY\" on the pass (one image with all the logos). Empty = the default strip. Transparent PNG works best.",
+    fields: [{ key: "passSupporterLogos", label: "Logos strip", size: "e.g. 1200 x 300 PNG", shape: "wide" }],
   },
   {
     title: "Yes / No page logo",

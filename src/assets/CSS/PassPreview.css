@@ -1,0 +1,76 @@
+/* Live pass preview in Create / Edit Event (Components/PassPreview.jsx) */
+.passPreview {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  min-width: 0;
+}
+
+.passPreview__tabs {
+  display: inline-flex;
+  align-self: flex-start;
+  padding: 3px;
+  border-radius: 999px;
+  background: #f2f3f6;
+}
+
+.passPreview__tab {
+  padding: 6px 16px;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  color: #6b7186;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.passPreview__tab--active {
+  background: #fff;
+  color: #1b2a4e;
+  box-shadow: 0 1px 4px rgba(27, 42, 78, 0.12);
+}
+
+.passPreview__frame {
+  position: relative;
+  width: 100%;
+  overflow: hidden;
+  border: 1px solid #e3e6ee;
+  border-radius: 14px;
+}
+
+.passPreview__inner {
+  transform-origin: top left;
+}
+
+/* the pass itself keeps its real size here, the frame scales it down */
+.pass.pass--preview {
+  min-height: 0;
+  padding: 24px 16px 40px;
+  pointer-events: none;
+  user-select: none;
+}
+
+.passPreview__hint {
+  margin: 0;
+  color: #8a8fa3;
+  font-size: 12px;
+}
+
+/* ---------- tab 2 layout: preview next to the image uploads ---------- */
+.createEvent__grid--design .createEvent__column--preview {
+  grid-column: 1 / -1;
+}
+
+@media (min-width: 1500px) {
+  .createEvent__grid--design {
+    grid-template-columns: 1fr 1fr minmax(360px, 420px);
+  }
+
+  .createEvent__grid--design .createEvent__column--preview {
+    grid-column: auto;
+    position: sticky;
+    top: 16px;
+    align-self: start;
+  }
+}
