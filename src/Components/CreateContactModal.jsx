@@ -90,9 +90,6 @@ export default function CreateContactModal({
   formLink = null,
   // Called after a successful link submission (refreshes the places left).
   onLinkSubmitted = null,
-  // true = the /creator page (needs publicMode too): category is always
-  // "Creator", no Entry Type, Area / Reference are not compulsory.
-  creatorMode = false,
   // Public page only: save through a different API instead of the normal /form
   // one (used by /city-sparkle -> Sparkle Inquire). (payload, linkToken) => Promise.
   submitApi = null,
@@ -119,8 +116,7 @@ export default function CreateContactModal({
   const [publicSaving, setPublicSaving] = useState(false);
   const [submitted, setSubmitted] = useState(false);
   const [honeypot, setHoneypot] = useState("");
-  // /creator page has no Entry Type either (the server saves it as Single).
-  const hideEntryType = hideEntryTypeProp || creatorMode;
+  const hideEntryType = hideEntryTypeProp;
 
   const loading = publicMode ? publicSaving : reduxLoading;
   const error = publicMode ? null : reduxError;
@@ -129,10 +125,10 @@ export default function CreateContactModal({
 
   useEffect(() => {
     if (!publicMode) return;
-    getPublicCategoriesApi(creatorMode ? "creator" : "")
+    getPublicCategoriesApi()
       .then((res) => setPublicCategories(res?.data || []))
       .catch(() => showError("Unable to load categories. Please refresh the page."));
-  }, [publicMode, creatorMode]);
+  }, [publicMode]);
 
   const [formData, setFormData] = useState(EMPTY_FORM);
 
@@ -478,8 +474,7 @@ export default function CreateContactModal({
         "Enter a valid 10-digit WhatsApp number (with or without 91).";
     }
 
-    // /creator page: Area and Reference are not compulsory.
-    if (req && !creatorMode && !formData.area.trim()) {
+    if (req && !formData.area.trim()) {
       errors.area = "Area is required.";
     }
 
@@ -549,7 +544,7 @@ export default function CreateContactModal({
       }
     }
 
-    if (req && !creatorMode && resolvePendingReferences().length === 0) {
+    if (req && resolvePendingReferences().length === 0) {
       errors.references = "At least one Reference is required.";
     }
 
@@ -675,11 +670,7 @@ export default function CreateContactModal({
       setPublicSaving(true);
       setSubmitError("");
       try {
-        await (submitApi || submitPublicContactApi)(
-          payload,
-          formLink?.token,
-          creatorMode ? "creator" : ""
-        );
+        await (submitApi || submitPublicContactApi)(payload, formLink?.token);
         setSubmitted(true);
         if (onLinkSubmitted) onLinkSubmitted();
       } catch (err) {
@@ -804,18 +795,15 @@ export default function CreateContactModal({
             Thank you{formData.fullName.trim() ? `, ${formData.fullName.trim().split(" ")[0]}` : ""}!
           </h2>
           <p>Your details have been received successfully.</p>
-          {/* /creator page: only "Your details have been received successfully." */}
-          {!creatorMode && (
-            <p className="publicContactThanksNote">
-              {thanksNote || (
-                <>
-                  Our team will review your submission and get back to you shortly to let you know
-                  whether your participation in <b>Parv</b> is confirmed (Yes / No). We will contact you
-                  on the WhatsApp number you have provided.
-                </>
-              )}
-            </p>
-          )}
+          <p className="publicContactThanksNote">
+            {thanksNote || (
+              <>
+                Our team will review your submission and get back to you shortly to let you know
+                whether your participation in <b>Parv</b> is confirmed (Yes / No). We will contact you
+                on the WhatsApp number you have provided.
+              </>
+            )}
+          </p>
           <button
             type="button"
             className="contactModalCreateButton"
@@ -845,8 +833,6 @@ export default function CreateContactModal({
         className={`createContactModal${publicMode ? " publicContactCard" : ""}`}
         onClick={(e) => e.stopPropagation()}
       >
-        {/* /creator page: no "REQUEST YOUR INVITE" title */}
-        {!creatorMode && (
         <div className="contactModalHeader">
           {publicMode && (
             <div className="contactModalBadge" aria-hidden="true">&#9733;</div>
@@ -869,7 +855,6 @@ export default function CreateContactModal({
             </button>
           )}
         </div>
-        )}
 
         {/* Honeypot: hidden from people, bots fill it. */}
         {publicMode && (
@@ -1003,7 +988,7 @@ export default function CreateContactModal({
 
           <div className="contactFieldGroup">
             <label className="contactFieldLabel">
-              Area {!isEditMode && !creatorMode && <span className="contactRequired">*</span>}
+              Area {!isEditMode && <span className="contactRequired">*</span>}
             </label>
             <input
               type="text"
@@ -1261,7 +1246,7 @@ export default function CreateContactModal({
 
           <div className="contactFieldGroup contactFieldGroupFull">
             <label className="contactFieldLabel">
-              Reference {!isEditMode && !creatorMode && <span className="contactRequired">*</span>}
+              Reference {!isEditMode && <span className="contactRequired">*</span>}
             </label>
             {!formLink && (
               <div className="referenceInputRow">

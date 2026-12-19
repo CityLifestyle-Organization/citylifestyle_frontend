@@ -3,8 +3,6 @@ import { useSearchParams } from "react-router-dom";
 import { FaCheck, FaExclamation, FaLock, FaCalendarCheck } from "react-icons/fa";
 import CreateContactModal from "../Components/CreateContactModal";
 import { getPublicFormLinkApi, getPublicFormStatusApi } from "../services/publicContactService";
-import cityLifestyleLogo from "../assets/images/run/city-lifestyle-white.png";
-import creatorBanner from "../assets/images/creator/creator-banner.png";
 import "../assets/CSS/PublicContactForm.css";
 
 // Images live in /public/assets/images/site (same folder the marketing site uses).
@@ -63,11 +61,9 @@ const renderNextEventCard = () => (
   </div>
 );
 
-// `creator` = the /creator page: the same form and design, but it is always open
-// and never uses a share link (?link=...).
-export default function PublicContactForm({ creator = false }) {
+export default function PublicContactForm() {
   const [searchParams] = useSearchParams();
-  const token = creator ? "" : (searchParams.get("link") || "").trim();
+  const token = (searchParams.get("link") || "").trim();
 
   const [linkInfo, setLinkInfo] = useState(null);
   const [linkLoading, setLinkLoading] = useState(Boolean(token));
@@ -77,12 +73,12 @@ export default function PublicContactForm({ creator = false }) {
   const [plainOpen, setPlainOpen] = useState(null);
 
   useEffect(() => {
-    if (token || creator) return;
+    if (token) return;
     getPublicFormStatusApi()
       .then((res) => setPlainOpen(res?.data?.open !== false))
       // If the status cannot be read, show the form: the server still refuses it when closed.
       .catch(() => setPlainOpen(true));
-  }, [token, creator]);
+  }, [token]);
 
   const loadLink = useCallback(async () => {
     if (!token) return;
@@ -102,10 +98,6 @@ export default function PublicContactForm({ creator = false }) {
   }, [loadLink]);
 
   const renderBody = () => {
-    if (creator) {
-      return <CreateContactModal publicMode creatorMode onClose={() => {}} />;
-    }
-
     if (!token) {
       if (plainOpen === null) return <p className="cityFormLinkNote">Loading...</p>;
       return plainOpen
@@ -173,32 +165,22 @@ export default function PublicContactForm({ creator = false }) {
   return (
     <div className="cityForm">
       <header className="cityFormHeader">
-        {/* /creator page: City Lifestyle logo */}
         <img
-          src={creator ? cityLifestyleLogo : cityToppersLogo}
-          alt={creator ? "City Lifestyle" : "City Toppers - Meet Greet Repeat"}
+          src={cityToppersLogo}
+          alt="City Toppers - Meet Greet Repeat"
           className="cityFormLogo"
         />
-        {/* /creator page: no "पर्व BY CITY TOPPERS" */}
-        {!creator && (
-          <div className="cityFormParv">
-            <span className="cityFormParvHindi">पर्व</span>
-            <span className="cityFormParvBy">BY CITY TOPPERS</span>
-          </div>
-        )}
+        <div className="cityFormParv">
+          <span className="cityFormParvHindi">पर्व</span>
+          <span className="cityFormParvBy">BY CITY TOPPERS</span>
+        </div>
       </header>
 
-      {/* /creator page: "Calling all Content Creators" banner (no dark shade) */}
-      <section className={`cityFormHero${creator ? " cityFormHero--creator" : ""}`}>
-        <img
-          src={creator ? creatorBanner : parvHero}
-          alt={creator ? "Calling all content creators - freelance with City Lifestyle" : "Parv by City Toppers gathering"}
-        />
-        {!creator && <span className="cityFormHeroShade" aria-hidden="true" />}
+      <section className="cityFormHero">
+        <img src={parvHero} alt="Parv by City Toppers gathering" />
+        <span className="cityFormHeroShade" aria-hidden="true" />
       </section>
 
-      {/* /creator page: no tagline / about text under the banner */}
-      {!creator && (
       <section className="cityFormTagline">
         <ul className="cityFormTags">
           <li>🎶 AMBITION·</li>
@@ -211,7 +193,6 @@ export default function PublicContactForm({ creator = false }) {
           alliances, and ignite the next chapter of innovation.
         </p>
       </section>
-      )}
 
       <main className="cityFormBody">
         {renderBody()}
